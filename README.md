@@ -4,6 +4,10 @@
 
 Example of how to link a C library in Haskell.
 
+## Status
+
+This project is no longer maintained. The last activity was in January 2019, and there are no plans to resume development or review contributions. The repository is preserved as-is for reference; feel free to fork it if you want to build on this work.
+
 ## Introduction
 
 This repository shows how to link a C library in Haskell with the aim of studying and developing a simple environment to link the [SciC](https://github.com/ScientificC) libraries in future projects developed in haskell.
@@ -78,7 +82,7 @@ main = do
 
 > I do not particularly like writing Makefiles, so I really like the idea of someone or something generating them for me.
 
-We can define GHC options within that file. In order to tell GHC to link to an external library, we have to give a library path and a library name (pretty similar to GCC). This is done by `-L<path>` and `-l<libname>` respectively. Fucking equal to GCC. So we could simply use stack’s ghc-options parameter to add these. However, it is recommended to use `extra-lib-dirs` and `extra-libaries` instead. This is how we need to adapt the cabal file:
+We can define GHC options within that file. In order to tell GHC to link to an external library, we have to give a library path and a library name (pretty similar to GCC). This is done by `-L<path>` and `-l<libname>` respectively. Fucking equal to GCC. So we could simply use stack’s ghc-options parameter to add these. However, it is recommended to use `extra-lib-dirs` and `extra-libraries` instead. This is how we need to adapt the cabal file:
 
 ```cabal
 executable haskell
@@ -101,7 +105,7 @@ In the future, when you use libraries like [cmath](https://scientificc.github.io
 
 ### Using the C library
 
-In the `haskell/src/LibAb.hs` file you can find a wrapper Haskell library (file) that exposes the functions of the C library. Calling the actual C functions is done trough Haskell’s [Foreign Function Interfarce](https://wiki.haskell.org/Foreign_Function_Interface). The source code is simple and listed below.
+In the `haskell/src/LibAb.hs` file you can find a wrapper Haskell library (file) that exposes the functions of the C library. Calling the actual C functions is done through Haskell’s [Foreign Function Interface](https://wiki.haskell.org/Foreign_Function_Interface). The source code is simple and listed below.
 
 ```haskell
 {- enabling the FFI -}
